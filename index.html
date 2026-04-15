@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Fluency Workshop — aanaab.com</title>
+  <meta name="description" content="Interactive AI training workshop — 7 modules from foundations to governance.">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2356369B'/><text x='16' y='22' text-anchor='middle' fill='white' font-size='18' font-weight='bold' font-family='sans-serif'>AI</text></svg>">
+</head>
+<body>
+
+<!-- Top Progress Bar -->
+<div class="progress-bar-container">
+  <div class="progress-bar-fill" id="progressBar"></div>
+</div>
+
+<!-- Mobile Menu Button -->
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+</button>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <img src="https://dq2fxkuz515v1.cloudfront.net/2025/04/Frame-1749.png" alt="aanaab" class="sidebar-aanaab-logo">
+      <div class="sidebar-logo-text">
+        AI Fluency<span>101 Workshop</span>
+      </div>
+    </div>
+    <div class="sidebar-progress">
+      <span id="progressText">0% Complete</span>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill" id="sidebarProgress"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a class="sidebar-module active" data-module="0" href="#module-0">
+      <div class="sidebar-module-icon" style="color:#56369B"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="sidebar-module-label">Welcome<small>Intro</small></div>
+    </a>
+    <a class="sidebar-module" data-module="1" href="#module-1">
+      <div class="sidebar-module-icon" style="color:#9b51e0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/></svg></div>
+      <div class="sidebar-module-label">What Is AI?<small>Module 0</small></div>
+    </a>
+    <a class="sidebar-module" data-module="2" href="#module-2">
+      <div class="sidebar-module-icon" style="color:#56369B"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2 2"/></svg></div>
+      <div class="sidebar-module-label">AI Foundations<small>Module 1</small></div>
+    </a>
+    <a class="sidebar-module" data-module="3" href="#module-3">
+      <div class="sidebar-module-icon" style="color:#7C3AED"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+      <div class="sidebar-module-label">Art of Prompting<small>Module 2</small></div>
+    </a>
+    <a class="sidebar-module" data-module="4" href="#module-4">
+      <div class="sidebar-module-icon" style="color:#D97706"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 22 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div>
+      <div class="sidebar-module-label">Verification &amp; Risk<small>Module 3</small></div>
+    </a>
+    <a class="sidebar-module" data-module="5" href="#module-5">
+      <div class="sidebar-module-icon" style="color:#E11D48"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+      <div class="sidebar-module-label">Governance &amp; Safety<small>Module 4</small></div>
+    </a>
+    <a class="sidebar-module" data-module="6" href="#module-6">
+      <div class="sidebar-module-icon" style="color:#2563EB"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <div class="sidebar-module-label">Daily AI Work<small>Module 5</small></div>
+    </a>
+    <a class="sidebar-module" data-module="8" href="#module-8">
+      <div class="sidebar-module-icon" style="color:#6366F1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+      <div class="sidebar-module-label">AI Classifications<small>Closing</small></div>
+    </a>
+  </nav>
+
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+
+<!-- ============================================ -->
+<!-- INTRO: Welcome Page -->
+<!-- ============================================ -->
+<section class="module-section active" id="module-0" data-module="0">
+
+  <!-- Slide 1: Welcome Title -->
+  <div class="slide hero-slide active" data-slide="0">
+    <div class="intro-hero">
+      <div class="intro-hero-inner">
+        <div class="intro-logo-badge">
+          <img src="https://dq2fxkuz515v1.cloudfront.net/2025/04/Frame-1749.png" alt="aanaab.com" class="intro-aanaab-logo">
+        </div>
+        <p class="intro-welcome-label">Welcome to</p>
+        <h1 class="intro-title">AI Fluency 101</h1>
+        <p class="intro-subtitle">For Everyday Professionals</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2: What We'll Cover -->
+  <div class="slide hero-slide" data-slide="1">
+    <div class="intro-hero">
+      <div class="intro-hero-inner">
+        <h2 class="intro-section-title" style="text-align:center;">What We&rsquo;ll Cover Today</h2>
+        <div class="intro-divider" style="margin-bottom:var(--space-4);"></div>
+        <p class="intro-cover-desc">By the end of this workshop, you&rsquo;ll know how to use AI tools confidently in your everyday work &mdash; write better prompts, verify outputs, avoid risks, and build habits that stick. No technical background needed.</p>
+        <div class="intro-modules-overview">
+          <div class="intro-module-chip"><span class="intro-chip-num">1</span> AI Foundations</div>
+          <div class="intro-module-chip"><span class="intro-chip-num">2</span> Art of Prompting</div>
+          <div class="intro-module-chip"><span class="intro-chip-num">3</span> Verification &amp; Risk</div>
+          <div class="intro-module-chip"><span class="intro-chip-num">4</span> AI in Your Role</div>
+          <div class="intro-module-chip"><span class="intro-chip-num">5</span> Daily AI Work</div>
+          <div class="intro-module-chip"><span class="intro-chip-num">6</span> Advanced AI</div>
+          <div class="intro-module-chip"><span class="intro-chip-num">7</span> Governance &amp; Safety</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Introductions -->
+  <div class="slide hero-slide" data-slide="2">
+    <div class="intro-hero">
+      <div class="intro-hero-inner intro-hero-left">
+        <h2 class="intro-section-title">Let&rsquo;s Get to Know Each Other</h2>
+        <div class="intro-divider"></div>
+        <div class="intro-prompts">
+          <div class="intro-prompt-card">
+            <div class="intro-prompt-num">1</div>
+            <div class="intro-prompt-text">
+              <strong>Your name</strong>
+            </div>
+          </div>
+          <div class="intro-prompt-card">
+            <div class="intro-prompt-num">2</div>
+            <div class="intro-prompt-text">
+              <strong>What you do</strong> &mdash; what takes up your brain every day?
+            </div>
+          </div>
+          <div class="intro-prompt-card highlight">
+            <div class="intro-prompt-num">3</div>
+            <div class="intro-prompt-text">
+              <strong>Give me a real challenge</strong> &mdash; something you deal with regularly at work that eats your time, drains your energy, or just frustrates you. Something where you&rsquo;ve thought: <em>&ldquo;There has to be a better way to do this.&rdquo;</em>
+            </div>
+          </div>
+          <div class="intro-prompt-card">
+            <div class="intro-prompt-num">4</div>
+            <div class="intro-prompt-text">
+              <strong>Do you think AI can actually help with that challenge?</strong>
+              <div class="intro-vote-options">
+                <span class="intro-vote yes">Yes</span>
+                <span class="intro-vote no">No</span>
+                <span class="intro-vote idk">I have no idea, yet</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 4: Your Challenges -->
+  <div class="slide hero-slide" data-slide="3">
+    <div class="intro-hero">
+      <div class="intro-hero-inner intro-hero-left">
+        <h2 class="intro-section-title">Your Challenges</h2>
+        <p style="color:var(--color-text-muted);margin-bottom:var(--space-3);font-size:var(--text-sm);">These came from <strong>you</strong>. 17 challenges across 5 themes. Click a theme, then click any challenge to see where this workshop helps.</p>
+        <div class="pill-tabs" id="challengeThemeTabs"></div>
+        <div id="challengeCardsContainer" style="margin-top:var(--space-3);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 5: Schedule & Breaks -->
+  <div class="slide hero-slide" data-slide="4">
+    <div class="intro-hero">
+      <div class="intro-hero-inner intro-hero-left">
+        <h2 class="intro-section-title">Schedule &amp; Breaks</h2>
+        <p class="intro-schedule-sub">Here&rsquo;s how our day is structured &mdash; 10:00 AM to 5:00 PM</p>
+        <div class="intro-divider"></div>
+
+        <table class="schedule-table schedule-table-full">
+          <thead>
+            <tr><th>Time</th><th>Block</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>10:00 &ndash; 12:30</td><td>Session 1 <span class="schedule-duration">(2.5 hrs)</span></td></tr>
+            <tr class="schedule-break"><td>12:30 &ndash; 1:30</td><td>Dhuhr Prayer + Lunch <span class="schedule-duration">(60 min)</span></td></tr>
+            <tr><td>1:30 &ndash; 4:00</td><td>Session 2 <span class="schedule-duration">(2.5 hrs)</span></td></tr>
+            <tr class="schedule-break"><td>4:00 &ndash; 4:30</td><td>Asr Prayer + Refresh Break <span class="schedule-duration">(30 min)</span></td></tr>
+            <tr><td>4:30 &ndash; 5:00</td><td>Wrap-up / Q&amp;A <span class="schedule-duration">(30 min)</span></td></tr>
+          </tbody>
+        </table>
+
+        <button class="intro-start-btn" data-next="1" style="margin-top:var(--space-10);">
+          Let&rsquo;s Begin
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================ -->
+<!-- MODULE 1: What Is AI? -->
+<!-- ============================================ -->
+<section class="module-section" id="module-1" data-module="1">
+
+  <!-- Slide 0: Hero -->
+  <div class="slide hero-slide active" data-slide="0">
+    <div class="module-hero" style="background: linear-gradient(135deg, #0F172A 0%, #2d1a5e 100%);">
+      <div class="module-hero-number">Module 0</div>
+      <h1>What Is AI?</h1>
+      <p class="hero-lead" style="opacity:0.7;">By the end of this module, you will be able to:</p>
+      <div class="hero-outcomes">
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/></svg>
+          <span>Understand what AI actually is</span>
+        </div>
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Where it came from and why it exploded in 2023</span>
+        </div>
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Why it matters to your role right now</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 1: What Is AI? -->
+  <div class="slide" data-slide="1">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/></svg> What Is AI?</h2>
+      <div class="content-card">
+        <p>Artificial Intelligence is the ability of software to <strong>perform tasks that used to require a human brain</strong>:</p>
+      </div>
+      <div class="ai-capability-cards">
+        <div class="ai-cap-card">
+          <div class="ai-cap-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <h4>Understanding Language</h4>
+          <p>Reading, interpreting, and responding to human text and speech</p>
+        </div>
+        <div class="ai-cap-card">
+          <div class="ai-cap-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h4>Recognizing Patterns</h4>
+          <p>Spotting trends, anomalies, and connections across large datasets</p>
+        </div>
+        <div class="ai-cap-card">
+          <div class="ai-cap-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 12l-4-4-4 4M12 16V8"/></svg>
+          </div>
+          <h4>Making Decisions</h4>
+          <p>Evaluating options and recommending actions based on data</p>
+        </div>
+        <div class="ai-cap-card">
+          <div class="ai-cap-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <h4>Generating Content</h4>
+          <p>Creating text, images, code, and media from a prompt</p>
+        </div>
+      </div>
+      <div class="content-card" style="background: var(--color-accent-light); border-color: var(--color-accent); text-align:center; margin-top:var(--space-5);">
+        <p style="font-size:var(--text-lg);">AI handles thinking-tasks you could do yourself &mdash; but <strong>faster and at a scale no individual can match.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2: History Timeline -->
+  <div class="slide" data-slide="2">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Where Did AI Come From?</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-5);">AI is not new. The idea is older than the internet.</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1950</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+            <div><strong>Turing&rsquo;s Question</strong><p>Alan Turing publishes &ldquo;Computing Machinery and Intelligence&rdquo; &mdash; <em>Can machines think?</em></p></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1956</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/></svg></div>
+            <div><strong>AI Is Born</strong><p>The term &ldquo;Artificial Intelligence&rdquo; is coined at Dartmouth College</p></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1997</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <div><strong>Deep Blue</strong><p>IBM&rsquo;s AI defeats world chess champion Garry Kasparov</p></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2011</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+            <div><strong>Siri Launches</strong><p>AI enters the consumer mainstream for the first time</p></div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2016</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 000 20 14.5 14.5 0 000-20M2 12h20"/></svg></div>
+            <div><strong>AlphaGo</strong><p>Google&rsquo;s AI defeats the world champion at Go &mdash; a game considered too complex for machines</p></div>
+          </div>
+        </div>
+        <div class="timeline-item highlight">
+          <div class="timeline-year">2022</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+            <div><strong>ChatGPT</strong><p>OpenAI releases ChatGPT &mdash; and everything changes</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Why 2023 Changed Everything -->
+  <div class="slide" data-slide="3">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Why 2023 Changed Everything</h2>
+      <div class="content-card">
+        <p>For decades, two things were missing: <strong>enough data</strong> to learn from, and <strong>enough computing power</strong> to process it. By the end of 2022, both arrived.</p>
+      </div>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-4);">What finally made it possible:</p>
+      <div class="three-forces">
+        <div class="force-card">
+          <div class="force-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+          <h4>Massive Amounts of Data</h4>
+          <p>The internet produced decades of text, images, and examples for AI to learn from</p>
+        </div>
+        <div class="force-card">
+          <div class="force-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M9 2v2M15 20v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"/></svg></div>
+          <h4>Powerful &amp; Affordable Computers</h4>
+          <p>Cloud servers and specialized chips made it possible to train AI at scale</p>
+        </div>
+        <div class="force-card">
+          <div class="force-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <h4>A Smarter Way to Process Language</h4>
+          <p>A new technique let AI understand and write like a human for the first time</p>
+        </div>
+      </div>
+      <div class="content-card compact" style="margin-top:var(--space-4);text-align:center;">
+        <p><strong>AI stopped being a research project. It became a tool anyone could use.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 4: Speed of Change -->
+  <div class="slide" data-slide="4">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> The Speed of Change</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-4);">Every generation has a defining technology shift. What makes AI different is the speed.</p>
+      <table class="module-table">
+        <thead><tr><th>Technology</th><th>Adoption</th><th>What Was Required</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Electricity</strong></td><td>~50 years</td><td>Power plants, wiring every building</td></tr>
+          <tr><td><strong>Personal Computers</strong></td><td>~25 years</td><td>Hardware, software, user training</td></tr>
+          <tr><td><strong>The Internet</strong></td><td>~15 years</td><td>Telecom networks, browsers, websites</td></tr>
+          <tr><td><strong>Smartphones</strong></td><td>~10 years</td><td>Devices, app ecosystems, mobile networks</td></tr>
+          <tr class="table-highlight"><td><strong>AI Tools</strong></td><td>~2 years</td><td>Already built on existing internet, devices &amp; cloud</td></tr>
+        </tbody>
+      </table>
+      <div class="content-card compact" style="margin-top:var(--space-4);">
+        <p>AI did not need new cables, new factories, or new devices. It arrived through tools people already had &mdash; a browser, a phone, an app. That is why adoption is happening at a pace we have never seen.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 5: Industrial Revolution -->
+  <div class="slide" data-slide="5">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg> The Industrial Revolution &mdash; Then and Now</h2>
+      <div class="revolution-v2">
+        <div class="rev-card-v2 then">
+          <div class="rev-icon-badge then">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          </div>
+          <div class="rev-era-label">Then</div>
+          <h3>The First Industrial Revolution</h3>
+          <p class="rev-period">1760s &ndash; 1840s</p>
+          <div class="rev-points">
+            <div class="rev-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+              <span>Machines replaced <strong>manual labor</strong></span>
+            </div>
+            <div class="rev-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>Steam engines transformed transportation</span>
+            </div>
+            <div class="rev-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg>
+              <span>Millions of jobs disappeared &mdash; millions of new ones created</span>
+            </div>
+            <div class="rev-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span>The world became dramatically <strong>more productive</strong></span>
+            </div>
+          </div>
+          <div class="rev-bottom-line">Multiplied what human <strong>hands</strong> could produce</div>
+        </div>
+
+        <div class="rev-vs">
+          <div class="rev-vs-circle">vs</div>
+        </div>
+
+        <div class="rev-card-v2 now">
+          <div class="rev-icon-badge now">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/></svg>
+          </div>
+          <div class="rev-era-label">Now</div>
+          <h3>The AI Revolution</h3>
+          <p class="rev-period">2020s &ndash;</p>
+          <div class="rev-points">
+            <div class="rev-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              <span>AI is transforming <strong>knowledge work</strong></span>
+            </div>
+            <div class="rev-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <span>Writing, analysis, research, design, coding</span>
+            </div>
+            <div class="rev-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              <span>Those who thrive will work <strong>alongside</strong> AI</span>
+            </div>
+            <div class="rev-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              <span>Not replacing people &mdash; <strong>amplifying</strong> them</span>
+            </div>
+          </div>
+          <div class="rev-bottom-line highlight">Multiplying what human <strong>minds</strong> can produce</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 6: Why This Matters to You -->
+  <div class="slide" data-slide="6">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> Why This Matters to You</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-5);">AI is not reserved for engineers. It is already reshaping how professionals in every field work:</p>
+      <div class="industry-grid">
+        <div class="industry-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg><div><strong>Education</strong><span>Lesson plans, assessments, personalized feedback</span></div></div>
+        <div class="industry-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><div><strong>Events Management</strong><span>Event briefs, attendee comms, session summaries</span></div></div>
+        <div class="industry-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg><div><strong>Marketing</strong><span>Campaign ideas, first drafts, audience data</span></div></div>
+        <div class="industry-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><div><strong>Finance &amp; Accounting</strong><span>Financial reports, budget variances, data flagging</span></div></div>
+        <div class="industry-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><div><strong>Operations &amp; Logistics</strong><span>Status reports, process docs, risk planning</span></div></div>
+        <div class="industry-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><div><strong>Healthcare</strong><span>Clinical research, patient materials, policy docs</span></div></div>
+        <div class="industry-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg><div><strong>Leadership</strong><span>Strategy testing, board prep, info synthesis</span></div></div>
+        <div class="industry-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M17 11h6"/></svg><div><strong>HR</strong><span>Job descriptions, interview questions, survey analysis</span></div></div>
+      </div>
+      <div class="content-card compact" style="margin-top:var(--space-6);text-align:center;background: var(--color-accent-light);border-color: var(--color-accent);">
+        <p>The question is no longer &ldquo;Will AI affect my work?&rdquo;<br><strong>The question is: &ldquo;Am I learning to use it before my peers do?&rdquo;</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 7: Misconception -->
+  <div class="slide" data-slide="7">
+    <div class="slide-inner" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;">
+      <div class="misconception-callout">
+        <div class="misconception-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Corrected Misconception</div>
+        <h2 class="misconception-myth">&ldquo;AI will replace my job.&rdquo;</h2>
+        <div class="misconception-divider"></div>
+        <p class="misconception-truth">AI replaces <strong>tasks</strong>, not roles. The risk is not being replaced by AI &mdash; it is being replaced by a colleague who uses AI well.</p>
+      </div>
+      <button class="next-module-btn" data-next="2" style="margin-top:var(--space-8);">Next: AI Foundations <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================ -->
+<!-- MODULE 2: AI Foundations -->
+<!-- ============================================ -->
+<section class="module-section" id="module-2" data-module="2">
+
+  <!-- Slide 1: Hero -->
+  <div class="slide hero-slide active" data-slide="0">
+    <div class="module-hero" style="background: linear-gradient(135deg, #0F172A 0%, #3B1F7A 100%);">
+      <div class="module-hero-number">Module 1</div>
+      <h1>AI Foundations</h1>
+      <p class="hero-lead">By the end of this module, you will be able to:</p>
+      <div class="hero-outcomes">
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span>Look at any AI tool and understand where it fits in the landscape</span>
+        </div>
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <span>Choose the right tool for each task</span>
+        </div>
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Set realistic expectations for what AI will deliver</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2: 5 Levels -->
+  <div class="slide" data-slide="1">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> The 5 Levels of AI Capability</h2>
+      <div class="interactive-container" id="levelExplorer">
+        <div class="interactive-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Interactive &mdash; AI Level Explorer</div>
+        <div class="pill-tabs" id="levelTabs">
+          <button class="pill-tab active" data-level="1">Level 1 &mdash; Rule-Based</button>
+          <button class="pill-tab" data-level="2">Level 2 &mdash; AI-Assisted</button>
+          <button class="pill-tab" data-level="3">Level 3 &mdash; Generative AI</button>
+          <button class="pill-tab" data-level="4">Level 4 &mdash; AI Agents</button>
+          <button class="pill-tab" data-level="5">Level 5 &mdash; Multi-Agent</button>
+        </div>
+        <div class="level-visual">
+          <span style="font-size:var(--text-xs);color:var(--color-text-faint)">Low Autonomy</span>
+          <div class="level-bar">
+            <div class="level-bar-fill" id="autonomyFill" style="width:20%"></div>
+          </div>
+          <span style="font-size:var(--text-xs);color:var(--color-text-faint)">High Autonomy</span>
+        </div>
+        <div id="levelContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Exercise 1.1 -->
+  <div class="slide" data-slide="2">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg> Exercise 1.1: Which AI Level Is This?</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-4);">For each task below, discuss with the person next to you: which AI level (1&ndash;5) would handle it? Click to reveal the answer.</p>
+      <div class="exercise-grid" id="levelExercise">
+        <div class="exercise-card" data-answer="Level 5 — Multi-Agent" onclick="this.classList.toggle('revealed')">
+          <div class="exercise-q"><span class="exercise-letter">A</span> &ldquo;Build me a marketing team: one agent monitors social media trends, another writes campaign copy, another designs visuals, and a coordinator reviews everything before publishing.&rdquo;</div>
+          <div class="exercise-a">
+            <strong>Level 5 &mdash; Multi-Agent Systems</strong>
+            <p>A team of specialized AI agents, each handling a different role &mdash; working together like a real department.</p>
+            <div class="exercise-demo" style="margin-top:var(--space-3);">
+              <a href="https://claude.ai/public/artifacts/6a7ea85b-fc77-401c-8744-402b197f6c7e" target="_blank" rel="noopener" class="exercise-demo-link">
+                <img src="./multi-agent-po.png" alt="Multi-Agent Product Owner Simulator" class="exercise-demo-img">
+                <div class="exercise-demo-overlay">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span>Try the Multi-Agent Simulator</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="exercise-card" data-answer="Level 1 — Rule-Based" onclick="this.classList.toggle('revealed')">
+          <div class="exercise-q"><span class="exercise-letter">B</span> &ldquo;Every Friday at 3 PM, send our team a reminder to submit timesheets.&rdquo;</div>
+          <div class="exercise-a"><strong>Level 1 &mdash; Rule-Based</strong><p>Same action, same time, every week. No thinking required.</p></div>
+        </div>
+        <div class="exercise-card" data-answer="Level 4 — AI Agent" onclick="this.classList.toggle('revealed')">
+          <div class="exercise-q"><span class="exercise-letter">C</span> &ldquo;Plan a 3-day onboarding program for new hires, including schedule, materials, and evaluation criteria.&rdquo;</div>
+          <div class="exercise-a"><strong>Level 4 &mdash; AI Agent</strong><p>Multiple steps, needs planning. You define the goal, AI figures out how.</p></div>
+        </div>
+        <div class="exercise-card" data-answer="Level 2 — AI-Assisted" onclick="this.classList.toggle('revealed')">
+          <div class="exercise-q"><span class="exercise-letter">D</span> &ldquo;I need to build a presentation in PowerPoint &mdash; I need help in creating an outline, generating slide content, and adding relevant visuals.&rdquo;</div>
+          <div class="exercise-a"><strong>Level 2 &mdash; AI-Assisted</strong><p>AI helps inside your existing tool. You accept or ignore the suggestion.</p></div>
+        </div>
+        <div class="exercise-card" data-answer="Level 3 — Generative AI" onclick="this.classList.toggle('revealed')">
+          <div class="exercise-q"><span class="exercise-letter">E</span> &ldquo;Summarize this 20-page report into 5 bullet points.&rdquo;</div>
+          <div class="exercise-a"><strong>Level 3 &mdash; Generative AI</strong><p>You provide the input, AI generates a new output from it.</p></div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:var(--space-6);font-family:var(--font-display);font-weight:700;font-size:var(--text-sm);color:var(--color-text);margin-bottom:var(--space-3);">Now try with your own role &mdash; which level would you use?</h3>
+      <div class="roles-in-room">
+        <div class="role-chip-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg> Education &amp; Training<span>Science Coordinator, Math HOD, Assistant Professor</span></div>
+        <div class="role-chip-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Events Management<span>Conferences Manager</span></div>
+        <div class="role-chip-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg> Finance &amp; Accounting<span>Chief Accountant</span></div>
+        <div class="role-chip-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Operations &amp; Logistics<span>Project Manager, Regional Logistics Manager</span></div>
+        <div class="role-chip-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Healthcare &amp; Public Health<span>Assistant Professor, Cardiologist</span></div>
+        <div class="role-chip-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> Senior Management &amp; Leadership<span>CEO, Partner, Design Director, Research Manager</span></div>
+        <div class="role-chip-mini"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Instructional Design &amp; Technology<span>Assistant Professor</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 4: Understanding AI Models -->
+  <div class="slide" data-slide="3">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Understanding AI Models</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-5);">Think of AI models like aircraft &mdash; each type is designed for a different mission.</p>
+      <div class="tier-comparison">
+        <div class="model-tier-card flagship">
+          <div class="model-tier-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
+          <div class="model-tier-badge flagship">Flagship</div>
+          <h3>Large Commercial Airplane</h3>
+          <p class="model-tier-desc">Most powerful. Deep reasoning, long documents, complex analysis. Use when quality matters most.</p>
+          <div class="model-tier-tradeoff">Slowest &amp; most expensive</div>
+          <div class="model-tier-examples">
+            <span class="tag">GPT-5.2</span>
+            <span class="tag">Claude Opus 4.6</span>
+            <span class="tag">Gemini 3 Pro</span>
+          </div>
+        </div>
+        <div class="model-tier-card midtier">
+          <div class="model-tier-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
+          <div class="model-tier-badge midtier">Mid-Tier</div>
+          <h3>Boeing 737</h3>
+          <p class="model-tier-desc">Handles 80% of daily tasks. Great balance of speed, cost, and quality. Your everyday go-to.</p>
+          <div class="model-tier-tradeoff">Best balance for daily use</div>
+          <div class="model-tier-examples">
+            <span class="tag">Claude Sonnet 4.5</span>
+            <span class="tag">GPT-4o</span>
+          </div>
+        </div>
+        <div class="model-tier-card lite">
+          <div class="model-tier-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div class="model-tier-badge lite">Lite</div>
+          <h3>Private Jet</h3>
+          <p class="model-tier-desc">90&ndash;95% of flagship quality but much faster and cheaper. Perfect for quick, high-volume tasks.</p>
+          <div class="model-tier-tradeoff">Less capable on complex tasks</div>
+          <div class="model-tier-examples">
+            <span class="tag">Gemini 3 Flash</span>
+            <span class="tag">Claude Haiku</span>
+          </div>
+        </div>
+      </div>
+      <div class="tier-examples-images">
+        <div class="tier-example-img-card">
+          <img src="./model-tiers-1.png" alt="Claude model selector showing Opus, Sonnet, and Haiku tiers">
+          <div class="tier-example-img-label">Claude &mdash; choosing between Opus, Sonnet, and Haiku</div>
+        </div>
+        <div class="tier-example-img-card">
+          <img src="./model-tiers-2.png" alt="Gemini model selector showing Flash, Thinking, and Pro tiers">
+          <div class="tier-example-img-label">Gemini &mdash; choosing between Flash, Thinking, and Pro</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 5: Exercise 1.2 -->
+  <div class="slide" data-slide="4">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg> Exercise 1.2: Which Model Tier?</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-4);">For each task, pick the right model tier. Click to reveal the answer.</p>
+      <div class="exercise-grid">
+        <div class="exercise-card" onclick="this.classList.toggle('revealed')">
+          <div class="exercise-q"><span class="exercise-letter">A</span> &ldquo;Quickly reply to 50 customer support tickets with standard answers.&rdquo;</div>
+          <div class="exercise-a"><strong>Lite</strong><p>High volume, speed matters more than depth. Lite handles this at a fraction of the cost.</p></div>
+        </div>
+        <div class="exercise-card" onclick="this.classList.toggle('revealed')">
+          <div class="exercise-q"><span class="exercise-letter">B</span> &ldquo;Analyze a 60-page contract and flag all non-standard clauses.&rdquo;</div>
+          <div class="exercise-a"><strong>Flagship</strong><p>Long document, high stakes, needs deep reasoning. This is what flagships are built for.</p></div>
+        </div>
+        <div class="exercise-card" onclick="this.classList.toggle('revealed')">
+          <div class="exercise-q"><span class="exercise-letter">C</span> &ldquo;Write a weekly team update email summarizing project progress.&rdquo;</div>
+          <div class="exercise-a"><strong>Mid-Tier</strong><p>Everyday writing task. Good quality needed but not maximum complexity. The workhorse handles it.</p></div>
+        </div>
+        <div class="exercise-card" onclick="this.classList.toggle('revealed')">
+          <div class="exercise-q"><span class="exercise-letter">D</span> &ldquo;Draft a board presentation analyzing three strategic options with financial projections.&rdquo;</div>
+          <div class="exercise-a"><strong>Flagship</strong><p>Complex reasoning, multiple dimensions, high-stakes output. Worth the time and cost.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 6: Tool-Task Matcher -->
+  <div class="slide" data-slide="5">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Tool-Task Matcher</h2>
+      <div class="interactive-container" id="toolMatcher">
+        <div class="interactive-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> Interactive &mdash; Click a task to reveal the best tool</div>
+        <div class="flip-grid" id="flipGrid"></div>
+        <div class="flip-counter" id="flipCounter">0 of 10 explored</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 7: Misconception -->
+  <div class="slide" data-slide="6">
+    <div class="slide-inner" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;">
+      <div class="misconception-callout">
+        <div class="misconception-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Corrected Misconception</div>
+        <h2 class="misconception-myth">&ldquo;One AI tool does everything.&rdquo;</h2>
+        <div class="misconception-divider"></div>
+        <p class="misconception-truth">Different tools are built for different purposes. <strong>Matching tools to tasks</strong> is a core skill.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 8: You're Ready -->
+  <div class="slide" data-slide="7">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> You Now Know Enough to Start</h2>
+      <div class="content-card" style="background:var(--color-accent-light);border-color:var(--color-accent);margin-bottom:var(--space-5);">
+        <p style="font-size:var(--text-base);text-align:center;"><strong>Before this module</strong>, AI was a buzzword. <strong>Now</strong>, you can explain what it is, how it got here, and which tool to pick for any task.</p>
+      </div>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-4);">Check off what you can now do:</p>
+      <div class="checklist" data-module-checklist="2">
+        <div class="checklist-item" data-check="2-1"><div class="checklist-check"></div><span class="checklist-text">I know the difference between Levels 1&ndash;5 and can pick the right one for a task</span></div>
+        <div class="checklist-item" data-check="2-4"><div class="checklist-check"></div><span class="checklist-text">I can choose between Flagship, Mid-Tier, and Lite models based on my task</span></div>
+        <div class="checklist-item" data-check="2-5"><div class="checklist-check"></div><span class="checklist-text">I have identified at least one real task from my daily work where AI can help</span></div>
+        <div class="checklist-item" data-check="2-6"><div class="checklist-check"></div><span class="checklist-text">I know that AI replaces tasks, not roles &mdash; and that matching tools to tasks is a skill</span></div>
+      </div>
+      <button class="next-module-btn" data-next="3">Next: Art of Prompting <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- MODULE 2: Communicating with AI -->
+<!-- ============================================ -->
+<section class="module-section" id="module-3" data-module="3">
+
+  <div class="slide hero-slide active" data-slide="0">
+    <div class="module-hero" style="background: linear-gradient(135deg, #0F172A 0%, #4C1D95 100%);">
+      <div class="module-hero-number">Module 2</div>
+      <h1>The Art of Prompting</h1>
+      <p class="hero-lead" style="opacity:0.7;">By the end of this module, you will be able to:</p>
+      <div class="hero-outcomes">
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <span>Turn any vague request into a structured, powerful prompt</span>
+        </div>
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span>Get AI to produce expert-level output &mdash; not generic filler</span>
+        </div>
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M2 12l4-4 4 4M14 12l4-4 4 4"/></svg>
+          <span>Look at any AI output and know exactly how to make it better</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="1">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> The AIMS Framework</h2>
+      <div class="interactive-container" id="promptBuilder">
+        <div class="interactive-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg> Interactive &mdash; Prompt Builder Workshop (AIMS)</div>
+        <div class="prompt-builder">
+          <div class="prompt-builder-steps">
+            <div class="prompt-step">
+              <div class="prompt-step-header"><div class="prompt-step-number">A</div><div class="prompt-step-label">Actor &mdash; Who should the AI be?</div></div>
+              <select id="promptRole">
+                <option value="">Select a role...</option>
+                <option value="You are an experienced conferences and events manager. You specialize in planning large-scale professional events, managing vendors, coordinating speakers, and handling attendee logistics. Your tone is organized and detail-oriented.">Conferences Manager</option>
+                <option value="You are a chief accountant with 15+ years in financial reporting, auditing, and regulatory compliance. You are precise with numbers, fluent in IFRS standards, and experienced in presenting financial data to non-finance executives.">Chief Accountant</option>
+                <option value="You are a senior project manager in operations and logistics. You manage cross-functional teams, track deliverables against tight deadlines, and communicate progress to stakeholders. You think in timelines, risks, and resource allocation.">Project Manager</option>
+                <option value="You are a regional logistics manager overseeing supply chain operations across multiple sites. You optimize delivery routes, manage warehouse teams, and solve last-mile delivery challenges. You communicate clearly and data-driven.">Regional Logistics Manager</option>
+                <option value="You are an assistant professor in public health and preventive medicine. You combine academic rigor with practical healthcare knowledge. You write clearly for both academic and general audiences and back claims with evidence.">Assistant Professor</option>
+                <option value="You are a design director with expertise in creative strategy, brand identity, and visual communication. You lead design teams, present to senior stakeholders, and translate business goals into compelling visual narratives.">Design Director</option>
+                <option value="You are a CEO and company founder. You think strategically across all business functions — finance, operations, marketing, and people. You communicate with clarity and authority, and you need outputs that are board-ready and decision-focused.">CEO / Founder</option>
+                <option value="You are a math head of department in a school. You design curriculum, mentor teachers, analyze student performance data, and report to school leadership. You value clarity, structure, and evidence-based teaching methods.">Math HOD</option>
+                <option value="You are a school leader responsible for academic programs, staff development, student outcomes, and parent communication. You balance strategic planning with daily operations and need concise, actionable outputs.">School Leader</option>
+                <option value="You are a senior financial analyst with 15 years of experience in corporate finance. You build financial models, analyze variance reports, and present insights to C-level executives. You are precise and data-driven.">Senior Financial Analyst</option>
+                <option value="You are a senior marketing strategist with 15 years of experience in B2B SaaS. You develop go-to-market strategies, run demand generation campaigns, and analyze conversion funnels. Your tone is confident and results-oriented.">Senior Marketing Strategist</option>
+                <option value="You are a management consultant with 20 years of experience in strategy and operations. You diagnose organizational problems, structure recommendations clearly, and present to boards. You are direct, evidence-based, and action-oriented.">Management Consultant</option>
+                <option value="You are a customer experience specialist with expertise in service design and customer journey mapping. You analyze feedback, design support workflows, and write communications that are empathetic and solution-focused.">Customer Experience Specialist</option>
+              </select>
+            </div>
+            <div class="prompt-step">
+              <div class="prompt-step-header"><div class="prompt-step-number">I</div><div class="prompt-step-label">Input &mdash; What context does AI need?</div></div>
+              <textarea id="promptContext" placeholder="E.g., I manage a team of 12 across 3 logistics sites. We are behind on our Q2 delivery targets by 15%, and two key team members just resigned. Budget is frozen until July."></textarea>
+            </div>
+            <div class="prompt-step">
+              <div class="prompt-step-header"><div class="prompt-step-number">M</div><div class="prompt-step-label">Mission &mdash; What do you need?</div></div>
+              <textarea id="promptMission" placeholder="E.g., Create a 30-day recovery plan to get back on target. Include quick wins for this week, resource reallocation options, and a communication plan for stakeholders."></textarea>
+            </div>
+            <div class="prompt-step">
+              <div class="prompt-step-header"><div class="prompt-step-number">S</div><div class="prompt-step-label">Specify &mdash; Output format</div></div>
+              <div class="format-options" id="formatOptions">
+                <button class="format-option" data-format="table"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Table</button>
+                <button class="format-option" data-format="bullets"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Bullet Points</button>
+                <button class="format-option" data-format="essay"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Essay/Prose</button>
+                <button class="format-option" data-format="code"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Code/JSON</button>
+                <button class="format-option" data-format="steps"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 6h11M10 12h11M10 18h11M3 6l2-2v6M5 14H3l2-3M5 20H3l2-3"/></svg> Numbered Steps</button>
+              </div>
+            </div>
+          </div>
+          <div class="prompt-preview">
+            <h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg> Live Preview</h4>
+            <div class="prompt-preview-output" id="promptPreview">Your assembled prompt will appear here as you fill in the fields above...</div>
+            <button class="copy-btn" id="copyPrompt"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy Prompt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="2">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0M2 18c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/></svg> The OCEAN Quality Framework</h2>
+      <div class="content-card"><p>Once your prompt is structured with AIMS, OCEAN helps raise quality. Each letter is a quality dimension you can add to push AI beyond generic output.</p></div>
+      <div class="accordion">
+        <div class="accordion-item"><button class="accordion-trigger">O &mdash; Original: Push beyond the obvious</button><div class="accordion-body"><div class="accordion-body-inner"><p>Most AI output defaults to &ldquo;the obvious.&rdquo; Tell it not to.</p><div class="template">&ldquo;Avoid generic advice. Give me insights a seasoned practitioner would share privately.&rdquo;</div></div></div></div>
+        <div class="accordion-item"><button class="accordion-trigger">C &mdash; Concrete: Demand specifics</button><div class="accordion-body"><div class="accordion-body-inner"><p>Demand specific examples, numbers, and names.</p><div class="template">&ldquo;For each recommendation, include a specific example: a company that used this approach, the metric that improved, and the approximate timeframe.&rdquo;</div></div></div></div>
+        <div class="accordion-item"><button class="accordion-trigger">E &mdash; Evident: Require evidence</button><div class="accordion-body"><div class="accordion-body-inner"><p>Ask AI to show its work and flag uncertainty.</p><div class="template">&ldquo;Support each claim with data or a clear reasoning chain. If you are uncertain, say so explicitly.&rdquo;</div></div></div></div>
+        <div class="accordion-item"><button class="accordion-trigger">A &mdash; Assertive: Take a position</button><div class="accordion-body"><div class="accordion-body-inner"><p>Encourage AI to take a clear position instead of hedging.</p><div class="template">&ldquo;Do not hedge with &lsquo;it depends.&rsquo; Pick the best option and defend it clearly.&rdquo;</div></div></div></div>
+        <div class="accordion-item"><button class="accordion-trigger">N &mdash; Narrative: Tell a story</button><div class="accordion-body"><div class="accordion-body-inner"><p>Ask for a story structure &mdash; problem, decision, outcome.</p><div class="template">&ldquo;Frame this as a narrative: what problem created the situation, what decision was made and why, what the outcome was.&rdquo;</div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Few-Shot Prompting -->
+  <div class="slide" data-slide="3">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg> Few-Shot Prompting</h2>
+      <div class="content-card">
+        <p>Instead of <em>describing</em> the ideal result, you <strong>show it</strong>. Give AI one or more examples of what you want &mdash; before asking it to produce the real output.</p>
+      </div>
+      <div class="three-forces">
+        <div class="force-card">
+          <div class="force-icon" style="background:var(--color-surface-2);color:var(--color-text-faint);"><strong style="font-size:var(--text-lg);">0</strong></div>
+          <h4>Zero-Shot</h4>
+          <p>No examples. Instructions only.</p>
+          <div class="template" style="margin-top:var(--space-3);font-size:11px;">&ldquo;Summarize this article in 3 bullet points. Use plain language.&rdquo;</div>
+        </div>
+        <div class="force-card">
+          <div class="force-icon" style="background:var(--color-accent-light);color:var(--color-accent);"><strong style="font-size:var(--text-lg);">1</strong></div>
+          <h4>One-Shot</h4>
+          <p>One example to set the pattern.</p>
+          <div class="template" style="margin-top:var(--space-3);font-size:11px;">&ldquo;Write a follow-up email in this style: [example]. Now write one for: [new situation].&rdquo;</div>
+        </div>
+        <div class="force-card" style="border-color:var(--color-accent);">
+          <div class="force-icon"><strong style="font-size:var(--text-lg);">2+</strong></div>
+          <h4>Few-Shot</h4>
+          <p>Two or more examples. Best for brand voice and complex formats.</p>
+          <div class="template" style="margin-top:var(--space-3);font-size:11px;">&ldquo;Here are 3 examples of our weekly updates: [1] [2] [3]. Now write one for this week using the same tone.&rdquo;</div>
+        </div>
+      </div>
+      <div class="content-card compact" style="margin-top:var(--space-4);text-align:center;background:var(--color-accent-light);border-color:var(--color-accent);">
+        <p><strong>The more examples you give, the more consistent and on-brand the output becomes.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="4">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M2 12l4-4 4 4M14 12l4-4 4 4"/></svg> Exercise 2.1: Weak vs. Strong Prompts</h2>
+      <div class="interactive-container" id="weakStrong">
+        <div class="interactive-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/></svg> Interactive &mdash; See the difference a structured prompt makes</div>
+        <div class="pill-tabs" id="comparisonTabs">
+          <button class="pill-tab active" data-pair="logistics"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Operations</button>
+          <button class="pill-tab" data-pair="education"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg> Education</button>
+          <button class="pill-tab" data-pair="finance"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg> Finance</button>
+        </div>
+        <div id="comparisonContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exercise 2.2: Prompt Makeover -->
+  <div class="slide" data-slide="5">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg> Exercise 2.2: Prompt Makeover Workshop</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-4);">Take a real prompt you would use at work and rebuild it using AIMS + OCEAN. See the difference yourself.</p>
+      <div class="makeover-steps">
+        <div class="makeover-step" onclick="this.classList.toggle('expanded')">
+          <div class="makeover-step-header">
+            <span class="makeover-step-num">1</span>
+            <div><strong>Choose a real task</strong><p>Something you actually did this week: a report, email, meeting prep, or policy review.</p></div>
+          </div>
+        </div>
+        <div class="makeover-step" onclick="this.classList.toggle('expanded')">
+          <div class="makeover-step-header">
+            <span class="makeover-step-num">2</span>
+            <div><strong>Write your &ldquo;before&rdquo; prompt</strong><p>The version you would have typed without any framework. Be honest &mdash; this is your baseline.</p></div>
+          </div>
+          <div class="makeover-step-detail">
+            <textarea class="makeover-input" placeholder="E.g., &quot;Write a report on Q3 sales performance.&quot;"></textarea>
+          </div>
+        </div>
+        <div class="makeover-step" onclick="this.classList.toggle('expanded')">
+          <div class="makeover-step-header">
+            <span class="makeover-step-num">3</span>
+            <div><strong>Rebuild it with AIMS</strong><p>Add all four components: Actor, Input, Mission, Specify.</p></div>
+          </div>
+          <div class="makeover-step-detail">
+            <div class="makeover-aims">
+              <div class="makeover-aims-row"><span class="makeover-aims-label">A</span><textarea placeholder="Who is the AI? Role, expertise, context..."></textarea></div>
+              <div class="makeover-aims-row"><span class="makeover-aims-label">I</span><textarea placeholder="What does it need to know? Data, background, constraints..."></textarea></div>
+              <div class="makeover-aims-row"><span class="makeover-aims-label">M</span><textarea placeholder="What specifically must it produce?"></textarea></div>
+              <div class="makeover-aims-row"><span class="makeover-aims-label">S</span><textarea placeholder="Format, length, structure..."></textarea></div>
+            </div>
+          </div>
+        </div>
+        <div class="makeover-step" onclick="this.classList.toggle('expanded')">
+          <div class="makeover-step-header">
+            <span class="makeover-step-num">4</span>
+            <div><strong>Add one OCEAN enhancement</strong><p>Pick the letter most relevant to your task. Click to expand and copy the phrase.</p></div>
+          </div>
+          <div class="makeover-step-detail">
+            <div class="ocean-picker">
+              <div class="ocean-pick-card" onclick="event.stopPropagation();this.classList.toggle('picked')">
+                <span class="ocean-pick-letter">O</span>
+                <div><strong>Original</strong><p>Push beyond the obvious</p></div>
+                <div class="ocean-pick-phrase">&ldquo;Avoid generic advice. Give me insights a seasoned practitioner would share privately.&rdquo;</div>
+              </div>
+              <div class="ocean-pick-card" onclick="event.stopPropagation();this.classList.toggle('picked')">
+                <span class="ocean-pick-letter">C</span>
+                <div><strong>Concrete</strong><p>Demand specifics</p></div>
+                <div class="ocean-pick-phrase">&ldquo;For each recommendation, include a specific example, the metric that improved, and the timeframe.&rdquo;</div>
+              </div>
+              <div class="ocean-pick-card" onclick="event.stopPropagation();this.classList.toggle('picked')">
+                <span class="ocean-pick-letter">E</span>
+                <div><strong>Evident</strong><p>Require evidence</p></div>
+                <div class="ocean-pick-phrase">&ldquo;Support each claim with data or reasoning. If uncertain, say so explicitly and rate your confidence.&rdquo;</div>
+              </div>
+              <div class="ocean-pick-card" onclick="event.stopPropagation();this.classList.toggle('picked')">
+                <span class="ocean-pick-letter">A</span>
+                <div><strong>Assertive</strong><p>Take a position</p></div>
+                <div class="ocean-pick-phrase">&ldquo;Do not hedge. Pick the best option and defend it clearly. List trade-offs after your recommendation.&rdquo;</div>
+              </div>
+              <div class="ocean-pick-card" onclick="event.stopPropagation();this.classList.toggle('picked')">
+                <span class="ocean-pick-letter">N</span>
+                <div><strong>Narrative</strong><p>Tell a story</p></div>
+                <div class="ocean-pick-phrase">&ldquo;Frame this as a narrative: what problem created the situation, what decision was made, and what the outcome was.&rdquo;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="makeover-step" onclick="this.classList.toggle('expanded')">
+          <div class="makeover-step-header">
+            <span class="makeover-step-num">5</span>
+            <div><strong>Compare side by side</strong><p>Run both prompts. Which output is more usable? How much editing does each need?</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Misconception -->
+  <div class="slide" data-slide="6">
+    <div class="slide-inner" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;">
+      <div class="misconception-callout">
+        <div class="misconception-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Corrected Misconception</div>
+        <h2 class="misconception-myth">&ldquo;AI is always accurate.&rdquo;</h2>
+        <div class="misconception-divider"></div>
+        <p class="misconception-truth">AI produces confident-sounding output &mdash; even when wrong. <strong>Verification is not optional.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="7">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> You Can Now Talk to AI Like a Pro</h2>
+      <div class="content-card" style="background:var(--color-accent-light);border-color:var(--color-accent);margin-bottom:var(--space-5);">
+        <p style="font-size:var(--text-base);text-align:center;"><strong>Before this module</strong>, you typed and hoped for the best. <strong>Now</strong>, you have frameworks that turn vague requests into precise, powerful prompts.</p>
+      </div>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-4);">Check off what you can now do:</p>
+      <div class="checklist" data-module-checklist="3">
+        <div class="checklist-item" data-check="3-1"><div class="checklist-check"></div><span class="checklist-text">I can structure any prompt using AIMS: Actor, Input, Mission, Specify</span></div>
+        <div class="checklist-item" data-check="3-2"><div class="checklist-check"></div><span class="checklist-text">I can push AI beyond generic output using OCEAN quality dimensions</span></div>
+        <div class="checklist-item" data-check="3-3"><div class="checklist-check"></div><span class="checklist-text">I know how to use few-shot examples to get consistent, on-brand results</span></div>
+        <div class="checklist-item" data-check="3-4"><div class="checklist-check"></div><span class="checklist-text">I can spot the difference between a weak and strong prompt &mdash; and fix it</span></div>
+      </div>
+      <button class="next-module-btn" data-next="4">Next: Verification &amp; Risk <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- MODULE 3: Verification & Risk -->
+<!-- ============================================ -->
+<section class="module-section" id="module-4" data-module="4">
+
+  <div class="slide hero-slide active" data-slide="0">
+    <div class="module-hero" style="background: linear-gradient(135deg, #0F172A 0%, #78350F 100%);">
+      <div class="module-hero-number">Module 3</div>
+      <h1>Verification &amp; Risk</h1>
+      <p class="hero-lead" style="opacity:0.7;">By the end of this module, you will be able to:</p>
+      <div class="hero-outcomes">
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          <span>Identify the 4 key risks every AI user must know</span>
+        </div>
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span>Apply verification techniques to catch errors before they cause damage</span>
+        </div>
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Know when to trust AI output &mdash; and when to double-check</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="1">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg> The 4 Key Risks</h2>
+      <div class="interactive-container" id="riskCards">
+        <div class="interactive-label">Interactive &mdash; Click each risk to explore the scenario</div>
+        <div class="risk-grid" id="riskGrid"></div>
+        <div class="risk-expanded" id="riskExpanded"><div class="risk-expanded-inner" id="riskExpandedContent"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="2">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> 6 Verification Techniques</h2>
+      <div class="interactive-container" id="verificationTechniques">
+        <div class="interactive-label">Interactive &mdash; Expand each technique for its template prompt</div>
+        <div class="accordion" id="verificationAccordion"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="3">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg> Exercise 3.1: The Verification Challenge</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-4);">Take a real AI output and put it through 3 verification rounds.</p>
+      <div class="verify-challenge">
+        <div class="verify-step" onclick="this.classList.toggle('expanded')"><div class="verify-step-header"><span class="verify-step-badge setup">Setup</span><div><strong>Generate Your Test Output</strong><p>Ask AI to analyze your industry&rsquo;s opportunities and risks.</p></div></div><div class="verify-step-detail"><div class="template">&ldquo;You are a business analyst. Provide a brief analysis of the key opportunities and risks facing [your industry] in the next 12 months. Include three specific recommendations.&rdquo;</div></div></div>
+        <div class="verify-step" onclick="this.classList.toggle('expanded')"><div class="verify-step-header"><span class="verify-step-badge round1">Round 1</span><div><strong>Chain-of-Thought</strong><p>Ask AI to show its reasoning</p></div></div><div class="verify-step-detail"><div class="template">&ldquo;Show me your reasoning step by step. Where are you making assumptions?&rdquo;</div></div></div>
+        <div class="verify-step" onclick="this.classList.toggle('expanded')"><div class="verify-step-header"><span class="verify-step-badge round2">Round 2</span><div><strong>Devil&rsquo;s Advocate</strong><p>Ask AI to argue against itself</p></div></div><div class="verify-step-detail"><div class="template">&ldquo;Argue against your own recommendations. What are the strongest counterarguments?&rdquo;</div></div></div>
+        <div class="verify-step" onclick="this.classList.toggle('expanded')"><div class="verify-step-header"><span class="verify-step-badge round3">Round 3</span><div><strong>Cross-Verification</strong><p>Use a different AI tool to audit</p></div></div><div class="verify-step-detail"><div class="template">&ldquo;Review this AI analysis for: factual errors, logical gaps, omissions, and biases.&rdquo;</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="4">
+    <div class="slide-inner" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;">
+      <div class="misconception-callout">
+        <div class="misconception-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Corrected Misconception</div>
+        <h2 class="misconception-myth">&ldquo;AI thinks like a human.&rdquo;</h2>
+        <div class="misconception-divider"></div>
+        <p class="misconception-truth">It predicts statistically likely responses based on patterns &mdash; <strong>it does not reason or understand.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="5">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> You Can Now Use AI Safely</h2>
+      <div class="content-card" style="background:var(--color-accent-light);border-color:var(--color-accent);margin-bottom:var(--space-5);">
+        <p style="font-size:var(--text-base);text-align:center;"><strong>Before this module</strong>, you might have trusted AI blindly or avoided it. <strong>Now</strong>, you know the risks and have the tools to verify every output.</p>
+      </div>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-4);">Check off what you can now do:</p>
+      <div class="checklist" data-module-checklist="verif">
+        <div class="checklist-item" data-check="v-1"><div class="checklist-check"></div><span class="checklist-text">I can name the 4 key AI risks: hallucination, sycophancy, bias, and data leakage</span></div>
+        <div class="checklist-item" data-check="v-2"><div class="checklist-check"></div><span class="checklist-text">I know at least 3 verification techniques and when to use each</span></div>
+        <div class="checklist-item" data-check="v-3"><div class="checklist-check"></div><span class="checklist-text">I understand that confident-sounding AI output can still be completely wrong</span></div>
+      </div>
+      <button class="next-module-btn" data-next="5">Next: Governance &amp; Safety <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================ -->
+<!-- MODULE 4: Governance & Safety -->
+<!-- ============================================ -->
+<section class="module-section" id="module-5" data-module="5">
+
+  <div class="slide hero-slide active" data-slide="0">
+    <div class="module-hero" style="background: linear-gradient(135deg, #0F172A 0%, #881337 100%);">
+      <div class="module-hero-number">Module 4</div>
+      <h1>AI Governance &amp; Data Safety</h1>
+      <p class="hero-lead" style="opacity:0.7;">By the end of this module, you will be able to:</p>
+      <div class="hero-outcomes">
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Classify any data into the right tier and know which AI tools are safe to use</span>
+        </div>
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          <span>Protect sensitive data from being exposed through AI tools</span>
+        </div>
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Answer &ldquo;Can I use this data with AI?&rdquo; confidently in 30 seconds</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Classification -->
+  <div class="slide" data-slide="1">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Data Classification Framework</h2>
+      <div class="tier-detail-grid">
+        <div class="tier-detail-card tier-1">
+          <div class="tier-detail-header"><span class="tier-dot tier-1"></span><strong>Tier 1: Public</strong></div>
+          <p class="tier-detail-desc">Information already available to the public or intended for public distribution</p>
+          <div class="tier-detail-examples">Marketing materials, blog posts, job postings, press releases, general industry research</div>
+          <div class="tier-detail-permission" style="color:var(--color-success);">Any approved AI tool &mdash; no restrictions</div>
+        </div>
+        <div class="tier-detail-card tier-2">
+          <div class="tier-detail-header"><span class="tier-dot tier-2"></span><strong>Tier 2: Internal</strong></div>
+          <p class="tier-detail-desc">Information for internal use that would not cause significant harm if disclosed</p>
+          <div class="tier-detail-examples">Meeting notes, internal procedures, project timelines, team communications, process docs</div>
+          <div class="tier-detail-permission" style="color:#EAB308;">Enterprise AI tools with company accounts only</div>
+        </div>
+        <div class="tier-detail-card tier-3">
+          <div class="tier-detail-header"><span class="tier-dot tier-3"></span><strong>Tier 3: Confidential</strong></div>
+          <p class="tier-detail-desc">Sensitive information that could harm your organization or clients if disclosed</p>
+          <div class="tier-detail-examples">Client data, employee records, financial details, product strategy, vendor contracts</div>
+          <div class="tier-detail-permission" style="color:var(--color-warning);">Designated tools only; manager approval required</div>
+        </div>
+        <div class="tier-detail-card tier-4">
+          <div class="tier-detail-header"><span class="tier-dot tier-4"></span><strong>Tier 4: Restricted</strong></div>
+          <p class="tier-detail-desc">Highly sensitive information with severe consequences if exposed</p>
+          <div class="tier-detail-examples">Credentials, encryption keys, legal proceedings, board documents, investor communications</div>
+          <div class="tier-detail-permission" style="color:var(--color-error);">NEVER processed by external AI tools</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Can I Use This Data? -->
+  <div class="slide" data-slide="2">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> &ldquo;Can I Use This Data with AI?&rdquo;</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-4);">When you are about to use data with an AI tool, run through this 4-step check. Click each step to proceed:</p>
+      <div class="interactive-container" id="dataCheckWizard">
+        <div class="interactive-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Interactive &mdash; 4-step data check</div>
+        <div id="dataCheckFlow"></div>
+        <div id="dataCheckResult" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Human-in-the-Loop -->
+  <div class="slide" data-slide="3">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M17 11h6"/></svg> Human-in-the-Loop Requirements</h2>
+      <div class="content-card"><p>The following outputs <strong>always</strong> require human review before use:</p></div>
+      <div class="accordion">
+        <div class="accordion-item"><button class="accordion-trigger">Client-facing communications and deliverables</button><div class="accordion-body"><div class="accordion-body-inner"><p>Proposals, reports, emails, presentations. If a client will see it, a human must approve it.</p></div></div></div>
+        <div class="accordion-item"><button class="accordion-trigger">Financial calculations and projections</button><div class="accordion-body"><div class="accordion-body-inner"><p>AI can assist with analysis, but never produces final financial figures without human verification.</p></div></div></div>
+        <div class="accordion-item"><button class="accordion-trigger">Legal or compliance-related content</button><div class="accordion-body"><div class="accordion-body-inner"><p>Contracts, terms of service, regulatory guidance. Always reviewed by a qualified human.</p></div></div></div>
+        <div class="accordion-item"><button class="accordion-trigger">Any content published externally</button><div class="accordion-body"><div class="accordion-body-inner"><p>Social media, blog articles, press releases. Fact-checked and approved before publication.</p></div></div></div>
+        <div class="accordion-item"><button class="accordion-trigger">Performance reviews or employee-related decisions</button><div class="accordion-body"><div class="accordion-body-inner"><p>Hiring, promotions, and evaluations must be human-led and human-decided.</p></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exercise 4.1 -->
+  <div class="slide" data-slide="4">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg> Exercise 4.1: Can I Use This Data with AI?</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-4);">For each scenario, decide which data tier it falls into. Click to reveal the answer.</p>
+      <div class="exercise-grid">
+        <div class="exercise-card" onclick="this.classList.toggle('revealed')">
+          <div class="exercise-q"><span class="exercise-letter">A</span> &ldquo;Use AI to brainstorm marketing slogans for a new product launch.&rdquo;</div>
+          <div class="exercise-a"><strong style="color:var(--color-success);">Tier 1 &mdash; Public</strong><p>Marketing ideas are public content. Any approved AI tool is fine.</p></div>
+        </div>
+        <div class="exercise-card" onclick="this.classList.toggle('revealed')">
+          <div class="exercise-q"><span class="exercise-letter">B</span> &ldquo;Summarize notes from an internal team meeting about project timelines.&rdquo;</div>
+          <div class="exercise-a"><strong style="color:#EAB308;">Tier 2 &mdash; Internal</strong><p>Internal documents only. Use enterprise AI tools with your company account.</p></div>
+        </div>
+        <div class="exercise-card" onclick="this.classList.toggle('revealed')">
+          <div class="exercise-q"><span class="exercise-letter">C</span> &ldquo;Analyze customer feedback survey results that include client company names.&rdquo;</div>
+          <div class="exercise-a"><strong style="color:var(--color-warning);">Tier 3 &mdash; Confidential</strong><p>Client data requires manager approval. Use designated tools only.</p></div>
+        </div>
+        <div class="exercise-card" onclick="this.classList.toggle('revealed')">
+          <div class="exercise-q"><span class="exercise-letter">D</span> &ldquo;Paste a full employee compensation table with names, salaries, and bonuses into ChatGPT.&rdquo;</div>
+          <div class="exercise-a"><strong style="color:var(--color-error);">Tier 4 &mdash; Restricted</strong><p>Personal data with names and salaries. NEVER use external AI tools for this.</p></div>
+        </div>
+        <div class="exercise-card" onclick="this.classList.toggle('revealed')">
+          <div class="exercise-q"><span class="exercise-letter">E</span> &ldquo;Use AI to draft a job posting for a new position your team is hiring for.&rdquo;</div>
+          <div class="exercise-a"><strong style="color:var(--color-success);">Tier 1 &mdash; Public</strong><p>Job postings are public-facing content. Safe to use any approved tool.</p></div>
+        </div>
+        <div class="exercise-card" onclick="this.classList.toggle('revealed')">
+          <div class="exercise-q"><span class="exercise-letter">F</span> &ldquo;Upload a signed vendor contract to AI to extract key terms and deadlines.&rdquo;</div>
+          <div class="exercise-a"><strong style="color:var(--color-error);">Tier 3 or 4 &mdash; Confidential/Restricted</strong><p>Signed contracts contain legal and financial details. Anonymize first, use approved tools, and get approval.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Misconception -->
+  <div class="slide" data-slide="5">
+    <div class="slide-inner" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;">
+      <div class="misconception-callout">
+        <div class="misconception-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Corrected Misconception</div>
+        <h2 class="misconception-myth">&ldquo;AI governance slows you down.&rdquo;</h2>
+        <div class="misconception-divider"></div>
+        <p class="misconception-truth">Governance is not about saying no. It&rsquo;s about knowing <strong>exactly what you can do</strong> &mdash; so you can move fast without risk.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Last slide -->
+  <div class="slide" data-slide="6">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> You Can Now Use AI Responsibly &amp; Confidently</h2>
+      <div class="content-card" style="background:var(--color-accent-light);border-color:var(--color-accent);margin-bottom:var(--space-5);">
+        <p style="font-size:var(--text-base);text-align:center;"><strong>Before this module</strong>, data safety with AI felt unclear. <strong>Now</strong>, you have a clear framework for what data goes where &mdash; and who needs to approve it.</p>
+      </div>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-4);">Check off what you can now do:</p>
+      <div class="checklist" data-module-checklist="gov">
+        <div class="checklist-item" data-check="gov-1"><div class="checklist-check"></div><span class="checklist-text">I can classify data into Tiers 1&ndash;4 and know which AI tools are approved for each</span></div>
+        <div class="checklist-item" data-check="gov-2"><div class="checklist-check"></div><span class="checklist-text">I know which outputs always require human review before use</span></div>
+        <div class="checklist-item" data-check="gov-3"><div class="checklist-check"></div><span class="checklist-text">I will never process restricted data through external AI tools</span></div>
+        <div class="checklist-item" data-check="gov-4"><div class="checklist-check"></div><span class="checklist-text">I can confidently answer: &ldquo;Can I use this data with AI?&rdquo; in 30 seconds</span></div>
+      </div>
+      <button class="next-module-btn" data-next="6">Next: Daily AI Work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================ -->
+<!-- MODULE 5: Daily AI Work -->
+<!-- ============================================ -->
+<section class="module-section" id="module-6" data-module="6">
+
+  <div class="slide hero-slide active" data-slide="0">
+    <div class="module-hero" style="background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);">
+      <div class="module-hero-number">Module 5</div>
+      <h1>Daily AI Work</h1>
+      <p class="hero-lead" style="opacity:0.7;">By the end of this module, you will be able to:</p>
+      <div class="hero-outcomes">
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V8M5 12l7-10 7 10"/></svg>
+          <span>Use a decision framework to know when AI helps &mdash; and when it doesn&rsquo;t</span>
+        </div>
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span>Build a Master Prompt that makes every AI tool work your way</span>
+        </div>
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2 2"/></svg>
+          <span>Understand AI memory and how to make AI remember your preferences</span>
+        </div>
+        <div class="hero-outcome-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>Turn recurring tasks into reusable AI Skills</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="1">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22V8M5 12l7-10 7 10M9 18l3-3 3 3"/></svg> AI Decision Framework</h2>
+      <div class="interactive-container" id="decisionTreeContainer">
+        <div class="interactive-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg> Interactive &mdash; Click through to get a recommendation</div>
+        <div class="decision-tree" id="decisionTree"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="2">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Master Prompt Builder</h2>
+      <div class="interactive-container" id="masterPromptBuilder">
+        <div class="interactive-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg> Interactive &mdash; Build your personal Master Prompt</div>
+        <div class="master-builder">
+          <div class="master-section"><h4>1. Role &amp; Expertise</h4><div class="hint">Your job title, industry, years of experience</div><textarea id="masterRole" placeholder="E.g., I am Sarah Al-Rashidi, Senior Marketing Manager at Nexus Tech."></textarea></div>
+          <div class="master-section"><h4>2. Communication Preferences</h4><div class="hint">Preferred tone, length, format</div><textarea id="masterComm" placeholder="E.g., Tone: Professional but conversational. Length: Concise."></textarea></div>
+          <div class="master-section"><h4>3. Quality Standards</h4><div class="hint">What good output looks like</div><textarea id="masterQuality" placeholder="E.g., Always back up claims with data or reasoning."></textarea></div>
+          <div class="master-section"><h4>4. Organizational Context</h4><div class="hint">Company, industry, brand voice</div><textarea id="masterOrg" placeholder="E.g., Company: Nexus Tech | Industry: Logistics SaaS"></textarea></div>
+          <div class="master-section"><h4>5. Behavioral Rules</h4><div class="hint">Hard rules: things AI should always or never do</div><textarea id="masterRules" placeholder='E.g., Never use buzzwords like "game-changer."'></textarea></div>
+          <button class="generate-btn" id="generateMaster"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Generate My Master Prompt</button>
+          <div class="prompt-preview" id="masterPreviewContainer" style="display:none;">
+            <h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Your Master Prompt</h4>
+            <div class="prompt-preview-output" id="masterPreview"></div>
+            <button class="copy-btn" id="copyMaster"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy Master Prompt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="3">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2 2"/></svg> Persistent Memory &mdash; The 3 Types</h2>
+      <div class="memory-trio">
+        <div class="content-card compact"><h3>Session Memory</h3><p>Remembers the current conversation. Lasts until you close the chat.</p></div>
+        <div class="content-card compact"><h3>Long-Term Memory</h3><p>Carries forward facts about you across conversations.</p></div>
+        <div class="content-card compact"><h3>Contextual Memory</h3><p>Retrieves relevant past conversations when you start a new task.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="4">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Skills: Reusable Workflows</h2>
+      <div class="content-card">
+        <p>If Instructions tell AI <em>how you like to work</em>, Skills tell AI <em>how to perform a specific task</em>. Think of a Skill like a recipe card &mdash; it encodes an entire workflow so you get consistent results every time.</p>
+        <p><strong>Example:</strong> &ldquo;When I say &lsquo;Run Proposal,&rsquo; do the following: (1) Ask me for client name, industry, and core problem. (2) Research their context. (3) Draft executive summary. (4) Outline 3 solutions with trade-offs. (5) Add pricing tiers. (6) Close with a CTA.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Misconception -->
+  <div class="slide" data-slide="5">
+    <div class="slide-inner" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;">
+      <div class="misconception-callout">
+        <div class="misconception-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Corrected Misconception</div>
+        <h2 class="misconception-myth">&ldquo;I&rsquo;ll start using AI when I have time to learn it.&rdquo;</h2>
+        <div class="misconception-divider"></div>
+        <p class="misconception-truth">The best way to learn AI is by <strong>using it on real work</strong>. Start with one task this week &mdash; even five minutes counts. Waiting for the &ldquo;right time&rdquo; is how you fall behind.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" data-slide="6">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> AI Is Now Part of Your Workday</h2>
+      <div class="content-card" style="background:var(--color-accent-light);border-color:var(--color-accent);margin-bottom:var(--space-5);">
+        <p style="font-size:var(--text-base);text-align:center;"><strong>Before this module</strong>, AI was something you tried once. <strong>Now</strong>, you have a system to make it a daily habit.</p>
+      </div>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-4);">Check off what you can now do:</p>
+      <div class="checklist" data-module-checklist="6-progress">
+        <div class="checklist-item" data-check="6p-1"><div class="checklist-check"></div><span class="checklist-text">I can use the decision framework to decide when AI helps and when it doesn&rsquo;t</span></div>
+        <div class="checklist-item" data-check="6p-2"><div class="checklist-check"></div><span class="checklist-text">I have built my personal Master Prompt &mdash; ready to paste into any AI tool</span></div>
+        <div class="checklist-item" data-check="6p-3"><div class="checklist-check"></div><span class="checklist-text">I understand the 3 types of AI memory and how to use them</span></div>
+        <div class="checklist-item" data-check="6p-4"><div class="checklist-check"></div><span class="checklist-text">I can turn a recurring task into a reusable AI Skill</span></div>
+      </div>
+      <button class="next-module-btn" data-next="8">Next: AI Classifications <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================ -->
+<!-- AI Classifications (standalone closing slide) -->
+<!-- ============================================ -->
+<section class="module-section" id="module-8" data-module="8">
+  <div class="slide hero-slide active" data-slide="0">
+    <div class="slide-inner">
+      <h2 class="section-heading"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> AI Classifications Based on Capabilities</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:var(--space-5);">The three widely recognized categories of AI, based on how broadly they can think and act.</p>
+      <div class="ai-class-cards">
+        <div class="ai-class-card ani">
+          <div class="ai-class-badge" style="background:var(--color-accent);">ANI</div>
+          <div class="ai-class-status exists">Exists Today</div>
+          <h3>Narrow AI</h3>
+          <p class="ai-class-full">Artificial Narrow Intelligence</p>
+          <p class="ai-class-desc">The only type of AI that currently exists. Designed to perform a <strong>single or specific task</strong> &mdash; often faster and more accurately than a human &mdash; but cannot operate outside its defined scope.</p>
+          <div class="ai-class-examples">
+            <span class="tag">ChatGPT</span>
+            <span class="tag">Siri</span>
+            <span class="tag">Image generators</span>
+            <span class="tag">Every AI tool you use today</span>
+          </div>
+        </div>
+        <div class="ai-class-card agi">
+          <div class="ai-class-badge" style="background:#D97706;">AGI</div>
+          <div class="ai-class-status hypothetical">Hypothetical</div>
+          <h3>General AI</h3>
+          <p class="ai-class-full">Artificial General Intelligence</p>
+          <p class="ai-class-desc">A theoretical AI with <strong>human-level intelligence across all domains</strong>. Could learn and perform any intellectual task a human can &mdash; without needing to be retrained for each new context.</p>
+          <div class="ai-class-examples">
+            <span class="tag">Does not exist yet</span>
+          </div>
+        </div>
+        <div class="ai-class-card asi">
+          <div class="ai-class-badge" style="background:#E11D48;">ASI</div>
+          <div class="ai-class-status hypothetical">Hypothetical</div>
+          <h3>Super AI</h3>
+          <p class="ai-class-full">Artificial Superintelligence</p>
+          <p class="ai-class-desc">A theoretical AI that would <strong>surpass human intelligence in every field</strong> &mdash; thinking, reasoning, learning, and making judgements beyond what any human can achieve.</p>
+          <div class="ai-class-examples">
+            <span class="tag">Does not exist yet</span>
+          </div>
+        </div>
+      </div>
+      <div class="content-card compact" style="margin-top:var(--space-4);text-align:center;background:var(--color-accent-light);border-color:var(--color-accent);">
+        <p><strong>Everything you learned in this workshop is ANI.</strong> It&rsquo;s the only AI that exists &mdash; and it&rsquo;s already transforming how we work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Slide Navigation Bar -->
+<div class="slide-nav" id="slideNav">
+  <button class="slide-nav-btn" id="prevSlide" aria-label="Previous slide">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <div class="slide-dots" id="slideDots"></div>
+  <span class="slide-counter" id="slideCounter">1 / 7</span>
+  <button class="slide-nav-btn" id="nextSlide" aria-label="Next slide">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
